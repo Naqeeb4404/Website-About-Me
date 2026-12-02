@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE NIGGER CIRCLE</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Space Grotesk', sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at center, #291747, #10091e 55%, #05030b);
+}
+
+/* STARS BACKGROUND */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(#b99aff 1px, transparent 1px);
+    background-size: 90px 90px, 130px 130px;
+    background-position: 10px 20px, 50px 70px;
+    opacity: .35;
+}
+
+/* HEADER */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 30px 6%;
+    display: flex;
+    justify-content: space-between;
+    z-index: 10;
+    letter-spacing: 3px;
+}
+
+.logo {
+    font-weight: bold;
+}
+
+.logo span {
+    color: #b99aff;
+}
+
+.status {
+    color: #b99aff;
+    font-size: 11px;
+}
+
+/* TITLE */
+.title {
+    position: absolute;
+    top: 13%;
+    width: 100%;
+    text-align: center;
+    z-index: 2;
+}
+
+.title small {
+    color: #b99aff;
+    letter-spacing: 5px;
+    font-size: 10px;
+}
+
+.title h1 {
+    font-size: clamp(32px, 5vw, 55px);
+    letter-spacing: 8px;
+    margin-top: 15px;
+}
+
+.title p {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* 3D SCENE */
+.scene {
+    position: absolute;
+    top: 54%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    perspective: 1200px;
+    width: 100%;
+    height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.circle {
+    position: relative;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+    transition: transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+/* PHOTO CARDS */
+.photo {
+    position: absolute;
+    width: 190px;
+    height: 260px;
+    left: -95px;
+    top: -130px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #b99aff88;
+    background: #211432;
+    box-shadow: 0 0 30px #9d72ff30;
+    cursor: pointer;
+    backface-visibility: hidden;
+    transition: .3s;
+}
+
+.photo:hover {
+    border-color: white;
+    filter: brightness(1.2);
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+    display: block;
+}
+
+.photo .name {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 35px 15px 15px;
+    background: linear-gradient(transparent, #080611);
+    font-size: 15px;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.photo .role {
+    display: block;
+    color: #c2aaff;
+    font-size: 10px;
+    margin-top: 5px;
+    letter-spacing: 2px;
+}
+
+/* CONTROLS */
+.controls {
+    position: fixed;
+    bottom: 35px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    z-index: 5;
+}
+
+button {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid #b99aff88;
+    color: white;
+    background: #ffffff10;
+    font-size: 20px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+button:hover {
+    background: #9d72ff55;
+}
+
+.counter {
+    color: #c9b9ed;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.hint {
+    position: fixed;
+    bottom: 95px;
+    width: 100%;
+    text-align: center;
+    font-size: 10px;
+    color: #aaa;
+    letter-spacing: 3px;
+}
+
+/* PROFILE POPUP */
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #05030be8;
+    z-index: 20;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.popup-content {
+    background: #211432;
+    border: 1px solid #b99aff88;
+    border-radius: 20px;
+    padding: 32px;
+    text-align: center;
+    width: 320px;
+    max-width: 100%;
+}
+
+.popup-thumb {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 16px;
+    border: 1px solid #b99aff66;
+    cursor: zoom-in;
+}
+
+.popup-content h2 {
+    margin-bottom: 10px;
+}
+
+.popup-content p {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.popup-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-pill {
+    width: auto;
+    height: auto;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* FULL IMAGE LIGHTBOX */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 3, 11, 0.94);
+    z-index: 30;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 24px;
+    gap: 14px;
+}
+
+.lightbox img {
+    max-width: min(90vw, 680px);
+    max-height: 75vh;
+    border-radius: 16px;
+    border: 1px solid #b99aff88;
+    box-shadow: 0 0 40px #9d72ff44;
+    object-fit: contain;
+}
+
+.lightbox-caption {
+    text-align: center;
+}
+
+.lightbox-caption strong {
+    display: block;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.lightbox-caption span {
+    font-size: 12px;
+    color: #c2aaff;
+    letter-spacing: 2px;
+}
+
+@media(max-width:600px) {
+    .photo {
+        width: 155px;
+        height: 215px;
+        left: -77px;
+        top: -107px;
+    }
+
+    .scene {
+        height: 350px;
+    }
+
+    .title h1 {
+        font-size: 30px;
+        letter-spacing: 4px;
+    }
+
+    .status {
+        font-size: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">THE <span>NIGGER</span> CIRCLE</div>
+    <div class="status">✦ OUR LITTLE UNIVERSE</div>
+</header>
+
+<div class="title">
+    <small>THE PEOPLE WHO MAKE IT HOME</small>
+    <h1>NIGGER CIRCLE</h1>
+    <p>Different souls. One circle.</p>
+</div>
+
+<!-- 3D PHOTO CIRCLE -->
+<div class="scene" id="scene">
+    <div class="circle" id="circle"></div>
+</div>
+
+<div class="hint">
+    SCROLL TO ROTATE · CLICK PHOTO OR CARD
+</div>
+
+<div class="controls">
+    <button onclick="rotate(1)">‹</button>
+    <div class="counter" id="counter">01 / 08</div>
+    <button onclick="rotate(-1)">›</button>
+</div>
+
+<!-- PROFILE POPUP -->
+<div class="popup" id="popup" onclick="if (event.target === this) closePopup()">
+    <div class="popup-content">
+        <img id="popupImg" class="popup-thumb" src="" alt="" onclick="openLightboxFromPopup()">
+        <h2 id="popupName">FRIEND</h2>
+        <p id="popupBio">A special person in our circle.</p>
+        <div class="popup-actions">
+            <button class="btn-pill" onclick="openLightboxFromPopup()">GAMBAR PENUH</button>
+            <button onclick="closePopup()">✕</button>
+        </div>
+    </div>
+</div>
+
+<!-- FULL IMAGE LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="if (event.target === this) closeLightbox()">
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption">
+        <strong id="lightboxTitle"></strong>
+        <span id="lightboxRole"></span>
+    </div>
+    <button onclick="closeLightbox()">✕</button>
+</div>
+
+<script>
+
+// ===================================
+// EDIT YOUR FRIENDS HERE
+// ===================================
+
+const friends = [
+    {
+        name: "NIGGER",
+        role: "THE ONE",
+        image: "1.jpg",
+        bio: "The person behind this little universe."
+    },
+    {
+        name: "NIGGER TWO",
+        role: "THE CHAOS",
+        image: "2.jpg",
+        bio: "The one who brings laughter."
+    },
+    {
+        name: "NIGGER THREE",
+        role: "THE REAL ONE",
+        image: "3.jpg",
+        bio: "Always there through everything."
+    },
+    {
+        name: "NIGGER FOUR",
+        role: "THE SUNSHINE",
+        image: "4.jpg",
+        bio: "Bringing light into the group."
+    },
+    {
+        name: "NIGGER FIVE",
+        role: "THE DREAMER",
+        image: "5.jpg",
+        bio: "Big dreams and great memories."
+    },
+    {
+        name: "NIGGER SIX",
+        role: "THE QUIET ONE",
+        image: "6.jpg",
+        bio: "Quiet but unforgettable."
+    },
+    {
+        name: "NIGGER SEVEN",
+        role: "THE ENERGY",
+        image: "7.jpg",
+        bio: "Making every moment special."
+    },
+    {
+        name: "NIGGER EIGHT",
+        role: "THE LEGEND",
+        image: "8.jpg",
+        bio: "Simply a legend."
+    }
+];
+
+// ===================================
+// CREATE 3D CIRCLE
+// ===================================
+
+const circle = document.getElementById("circle");
+const counter = document.getElementById("counter");
+
+const total = friends.length;
+const angleStep = 360 / total;
+
+let rotation = 0;
+let activeIndex = 0;
+
+const radius = window.innerWidth < 600 ? 245 : 350;
+
+friends.forEach((friend, index) => {
+
+    const card = document.createElement("div");
+
+    card.className = "photo";
+
+    card.style.transform =
+        `rotateY(${index * angleStep}deg) translateZ(${radius}px)`;
+
+    card.innerHTML = `
+        <img src="${friend.image}"
+             alt="${friend.name}"
+             onerror="if (!this.dataset.triedPng) { this.dataset.triedPng = '1'; this.src = this.src.replace(/\\.jpg$/i, '.png'); } else if (!this.dataset.triedJpeg) { this.dataset.triedJpeg = '1'; this.src = this.src.replace(/\\.png$/i, '.jpeg'); } else { this.style.display='none'; }">
+
+        <div class="name">
+            ${friend.name}
+            <span class="role">${friend.role}</span>
+        </div>
+    `;
+
+    const imgEl = card.querySelector("img");
+    imgEl.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openLightbox(index, imgEl.currentSrc || friend.image);
+    });
+
+    card.onclick = () => openPopup(index, imgEl.currentSrc || friend.image);
+
+    circle.appendChild(card);
+});
+
+// ===================================
+// ROTATION FUNCTION
+// ===================================
+
+function rotate(direction) {
+
+    rotation += direction * angleStep;
+
+    circle.style.transform =
+        `rotateY(${rotation}deg)`;
+
+    let current =
+        ((Math.round(-rotation / angleStep) % total) + total) % total;
+
+    counter.innerText =
+        `${String(current + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+}
+
+// MOUSE SCROLL
+let locked = false;
+
+window.addEventListener("wheel", function(event) {
+
+    if (locked) return;
+
+    locked = true;
+
+    rotate(event.deltaY > 0 ? -1 : 1);
+
+    setTimeout(() => {
+        locked = false;
+    }, 650);
+
+}, { passive: true });
+
+// MOBILE SWIPE
+let startX = 0;
+
+document.getElementById("scene").addEventListener("touchstart", e => {
+    startX = e.touches[0].clientX;
+}, { passive: true });
+
+document.getElementById("scene").addEventListener("touchend", e => {
+
+    let difference = e.changedTouches[0].clientX - startX;
+
+    if (Math.abs(difference) > 40) {
+        rotate(difference < 0 ? -1 : 1);
+    }
+
+}, { passive: true });
+
+// ===================================
+// PROFILE POPUP & LIGHTBOX
+// ===================================
+
+function openPopup(index, resolvedSrc) {
+    activeIndex = index;
+    const friend = friends[index];
+    const src = resolvedSrc || friend.image;
+
+    const popupImg = document.getElementById("popupImg");
+    popupImg.src = src;
+    popupImg.alt = friend.name;
+    popupImg.dataset.fullSrc = src;
+
+    document.getElementById("popupName").innerText = friend.name;
+    document.getElementById("popupBio").innerText = friend.bio;
+
+    document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+function openLightbox(index, resolvedSrc) {
+    activeIndex = index;
+    const friend = friends[index];
+    const src = resolvedSrc || friend.image;
+
+    document.getElementById("lightboxImg").src = src;
+    document.getElementById("lightboxImg").alt = friend.name;
+    document.getElementById("lightboxTitle").innerText = friend.name;
+    document.getElementById("lightboxRole").innerText = friend.role;
+
+    document.getElementById("lightbox").style.display = "flex";
+}
+
+function openLightboxFromPopup() {
+    const friend = friends[activeIndex];
+    const src = document.getElementById("popupImg").dataset.fullSrc || friend.image;
+    openLightbox(activeIndex, src);
+}
+
+function closeLightbox() {
+    document.getElementById("lightbox").style.display = "none";
+}
+
+// KEYBOARD
+window.addEventListener("keydown", e => {
+
+    if (e.key === "ArrowRight") rotate(-1);
+    if (e.key === "ArrowLeft") rotate(1);
+    if (e.key === "Escape") {
+        closeLightbox();
+        closePopup();
+    }
+
+});
+
+rotate(0);
+
+</script>
+
+</body>
+</html>
